@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofra'ya Dönülüyor...</title>
+  <style>
+    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #faf8f5; color: #3d1c3d; text-align: center; padding: 20px; }
+    a { display: inline-block; margin-top: 20px; padding: 14px 28px; background: #3d1c3d; color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Bağlantı onaylandı!</h2>
+  <p>Sofra uygulamasına yönlendiriliyorsunuz...</p>
+  <a id="btn" href="#">Uygulamaya Dön</a>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (code) {
+      const target = 'sofra://auth?code=' + encodeURIComponent(code);
+      document.getElementById('btn').href = target;
+      window.location.replace(target);
+    }
+  </script>
+</body>
+</html>
